@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All Tickets - E-HostelCare</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 18px; }
+    .filters .field { flex: 1 1 150px; }
+    .filters label { display: block; margin-bottom: 6px; font-weight: bold; }
+    .filters select {
+      width: 100%;
+      padding: 9px 10px;
+      background: white;
+      border: 1px solid #bdc9d4;
+      border-radius: 6px;
+      font: inherit;
+    }
+    .filters .button { margin: 0; }
+    .note { margin: 0 0 14px; color: #596a7b; font-size: 13px; }
+  </style>
+</head>
+<body>
+
+  <!-- Screen 4 - My Tickets (Student). Database: COMPLAINT of the logged-in student, joined with COMPLAINT_CATEGORY (priority, department) and USER (technician name). -->
+  <!-- Screen 4 - My Tickets (Student). -->
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <header class="header" style="text-align: center;">
+        <img src="img/logo.jpg.jpeg" alt="E-HostelCare Logo" class="sidebar-logo">
+        <h1>E-HostelCare</h1>
+      </header>
+      <nav class="menu">
+        <a class="active"href="studentticket.html">My Tickets</a>
+        <a href="studentdb.html">Dashboard</a>
+        <a href="login.html">Logout</a>
+      </nav>
+    </aside>
+
+    <div class="page-main">
+    <main class="content">
+
+      <div class="welcome-bar">
+        <div class="welcome-title">Welcome, Student</div>
+        <div class="session-pill">
+          <span class="role-text">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            </svg>
+            Student
+          </span>
+        </div>
+      </div>
+      <!-- This section displays the complaints made by this student -->
+      <section class="box">
+        <h2>My Tickets</h2>
+        <!-- Table: one row for each complaint -->
+        <table>
+          <thead> 
+            <tr>
+              <th>ID</th>
+              <th>Category</th>
+              <th>Priority</th>
+              <th>Department</th>
+              <th>Location</th>
+              <th>Description</th>
+              <th>Status</th>
+              <th>Technician</th>
+              <th>Reported</th>
+            </tr>
+          </thead>
+          
+          <!--existing ticket-->
+          <tbody> 
+            <tr>
+              <td>#4</td>
+              <td>Electrical</td>
+              <td><span class="high">High</span></td>
+              <td>Electrical</td>
+              <td>Block A / A-101</td>
+              <td>Power socket sparks when used</td>
+              <td><span class="resolved">Resolved</span></td>
+              <td>Encik Razak</td>
+              <td>10 Nov 2026</td>
+            </tr>
+            <tr>
+              <td>#3</td>
+              <td>Furniture</td>
+              <td><span class="low">Low</span></td>
+              <td>Carpentry</td>
+              <td>Block A / A-101</td>
+              <td>Study chair leg is broken</td>
+              <td><span class="pending">Pending</span></td>
+              <td>Not assigned yet</td>
+              <td>21 Nov 2026</td>
+            </tr>
+            <tr>
+              <td>#1</td>
+              <td>Electrical</td>
+              <td><span class="high">High</span></td>
+              <td>Electrical</td>
+              <td>Block A / A-101</td>
+              <td>Ceiling light not working</td>
+              <td><span class="in-progress">In Progress</span></td>
+              <td>Encik Razak</td>
+              <td>18 Nov 2026</td>
+            </tr>
+          </tbody>
+          
+          <!-- NEW COMPLAINTS WILL BE ADDED HERE -->
+           <tbody id="ticketList"></tbody>
+
+        </table>
+
+        <p class="note">Note: Complaint priority is automatically assigned based on the selected complaint category.</p>
+        
+        
+      </section>
+    </main>
+    </div>
+  </div>
+
+  <script>
+
+    // GET COMPLAINT DATA FROM LOCAL STORAGE
+    var complaints = JSON.parse(localStorage.getItem("complaints")) || [];
+
+    var ticketList = document.getElementById("ticketList");
+
+    // DISPLAY NEW COMPLAINTS
+    complaints.forEach(function(complaint, index) {
+
+        var row = ticketList.insertRow();
+
+        // ID
+        row.insertCell().textContent = "#" + (5 + index);
+
+        // CATEGORY
+        row.insertCell().textContent = complaint.category;
+
+        // PRIORITY
+        var priority = "Medium";
+
+        if (complaint.category === "Electrical") {
+            priority = "High";
+        } 
+        else if (complaint.category === "Furniture") {
+            priority = "Low";
+        }
+
+        var priorityCell = row.insertCell();
+        var prioritySpan = document.createElement("span");
+
+        prioritySpan.className = priority.toLowerCase();
+        prioritySpan.textContent = priority;
+
+        priorityCell.appendChild(prioritySpan);
+
+        // DEPARTMENT
+        var department = complaint.category;
+
+        if (complaint.category === "Furniture") {
+        department = "Carpentry";
+        }
+
+        row.insertCell().textContent = department;
+
+        // LOCATION
+        row.insertCell().textContent =
+            complaint.block + " / " + complaint.roomNumber;
+
+        // DESCRIPTION
+        row.insertCell().textContent = complaint.description;
+
+        // STATUS
+        var statusCell = row.insertCell();
+        var statusSpan = document.createElement("span");
+
+        statusSpan.className = "pending";
+        statusSpan.textContent = "Pending";
+
+        statusCell.appendChild(statusSpan);
+
+        // TECHNICIAN
+        row.insertCell().textContent = "Not assigned yet";
+
+        // REPORTED DATE
+        row.insertCell().textContent =
+            complaint.reportedDate || "—";
+
+    });
+  </script>
+
+</body>
+</html>

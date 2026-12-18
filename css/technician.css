@@ -1,0 +1,403 @@
+/* Shared layout and page styling */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  color: #263445; 
+  background-color: #e3ecf6;
+  background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 260' preserveAspectRatio='none'%3E%3Cpath fill='%231f3a5f' fill-opacity='0.10' d='M0 260v-108h95v108zM101 260v-82h104v82zM211 260v-94h63v94zM280 260v-84h100v84zM386 260v-124h118v124zM510 260v-92h58v92zM574 260v-177h109v177zM689 260v-131h62v131zM757 260v-178h65v178zM828 260v-101h61v101zM895 260v-85h82v85zM983 260v-82h104v82zM1093 260v-81h82v81zM1181 260v-144h71v144zM1258 260v-106h107v106zM1371 260v-100h123v100zM1500 260v-116h93v116zM1599 260v-118h67v118z'/%3E%3Cpath fill='%231f3a5f' fill-opacity='0.14' d='M30 260v-52h121v52zM157 260v-48h144v48zM307 260v-119h81v119zM394 260v-103h100v103zM500 260v-94h142v94zM648 260v-99h114v99zM768 260v-86h132v86zM906 260v-71h112v71zM1024 260v-71h97v71zM1127 260v-113h84v113zM1217 260v-107h112v107zM1335 260v-83h137v83zM1478 260v-76h131v76z'/%3E%3C/svg%3E"),
+      radial-gradient(circle at 85% 12%, rgba(240, 180, 41, 0.30), transparent 30%),
+      linear-gradient(180deg, #f4f8fc 0%, #d9e5f2 100%);
+  background-size: 100% 260px, auto, auto;
+  background-position: bottom center, 0 0, 0 0;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  flex: 0 0 230px;
+  width: 230px;
+  min-height: 100vh;
+  padding: 24px 16px;
+  color: white;
+  background-color: #1f3a5f;
+}
+
+.sidebar .header {
+  padding: 0 8px 24px;
+}
+.header h1 {
+  margin: 0;
+  font-size: 22px;
+}
+.header p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.menu a {
+  display: block;
+  padding: 10px 12px;
+  color: #edf3f8;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+.menu a:hover,
+.menu a.active {
+  color: #1f3a5f;
+  background-color: white;
+}
+
+.page-main {
+  flex: 1;
+  min-width: 0;
+}
+.content {
+  width: min(1300px, calc(100% - 48px));
+  margin: 24px auto;
+  padding: 0;
+}
+.content h2 {
+  margin-top: 0;
+  color: #1f3a5f;
+  font-size: 18px;
+}
+
+.auth-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 48px);
+}
+.auth-content .box {
+  width: min(100%, 460px);
+}
+
+.box {
+  margin-bottom: 20px;
+  padding: 22px;
+  overflow-x: auto;
+  background-color: white;
+  border: 1px solid #dce3e9;
+  border-radius: 8px;
+  box-shadow: 0 3px 12px rgba(31, 58, 95, 0.08);
+}
+
+.form {
+  width: 100%;
+}
+.form label {
+  display: block;
+  margin: 0 0 6px;
+  font-weight: bold;
+}
+.form input,
+.form select,
+.form textarea {
+  width: 100%;
+  margin: 0 0 16px;
+  padding: 9px 10px;
+  color: inherit;
+  background: white;
+  border: 1px solid #bdc9d4;
+  border-radius: 6px;
+  font: inherit;
+}
+.form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+.role-options {
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+}
+.role-options legend {
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+.role-options-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.form .role-options-list label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-weight: normal;
+  cursor: pointer;
+}
+.role-options-list input {
+  width: auto;
+  margin: 0;
+  accent-color: #1f3a5f;
+}
+
+.hint,
+.error {
+  margin: -8px 0 16px;
+  font-size: 12px;
+}
+.hint { color: #596a7b; }
+.error { color: #b42318; }
+
+.button {
+  display: inline-block;
+  margin: 0 6px 0 0;
+  padding: 9px 16px;
+  color: white;
+  background-color: #1f3a5f;
+  border: 1px solid #1f3a5f;
+  border-radius: 6px;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.button:hover { background-color: #294d78; }
+.button-light {
+  color: #1f3a5f;
+  background-color: white;
+}
+.button-light:hover { background-color: #edf3f8; }
+.button-red {
+  background-color: #b42318;
+  border-color: #b42318;
+}
+table .button { margin: 0; }
+.account-link {
+  margin: 16px 0 0;
+  color: #596a7b;
+}
+.account-link a {
+  color: #1f3a5f;
+  font-weight: bold;
+}
+
+table {
+  width: 100%;
+  margin-bottom: 16px;
+  border-spacing: 0;
+  border: 1px solid #d7e0e8;
+  border-radius: 8px;
+  font-size: 13px;
+  overflow: hidden;
+}
+th,
+td {
+  padding: 10px;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid #d7e0e8;
+}
+th {
+  color: white;
+  background-color: #1f3a5f;
+}
+td { background-color: white; }
+tr:last-child td { border-bottom: 0; }
+tr:nth-child(even) td { background-color: #f7f9fb; }
+
+.pending,
+.in-progress,
+.resolved,
+.high,
+.medium,
+.low {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.pending, .medium { color: #8a5700; background-color: #fff2cc; }
+.in-progress { color: #14528a; background-color: #e4f1fb; }
+.resolved { color: #246b36; background-color: #e5f4e9; }
+.high { color: #a5221b; background-color: #fde9e7; }
+.low { color: #4d5966; background-color: #edf1f4; }
+
+.bar {
+  height: 18px;
+  background-color: #1f3a5f;
+  border-radius: 4px;
+}
+
+/* Simple Post-Login Welcome Header */
+.welcome-bar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.welcome-title {
+  margin: 0;
+  color: #1f3a5f;
+  font-size: 25px;
+  font-weight: 700; /* Extra bold */
+  white-space: nowrap;
+}
+
+
+/* White Pill Badge matching the mockup (No dot) */
+.session-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 18px;
+  background-color: white;
+  border: 1px solid #dce3e9;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(31, 58, 95, 0.05);
+  font-size: 13px;
+}
+
+.role-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #1f3a5f;
+  font-weight: bold;
+}
+
+.pill-divider {
+  width: 1px;
+  height: 16px;
+  background-color: #dce3e9;
+}
+
+.dept-text {
+  color: #596a7b;
+  font-weight: bold;
+}
+
+/* Logo styling for image file */
+.sidebar-logo {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 12px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+/* Logo badge styling if using the built-in SVG icon */
+.logo-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 12px;
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+}
+
+/* Keep ID, Location, Photo, Reported, and Action buttons on one line */
+th:nth-child(1), td:nth-child(1),
+th:nth-child(4), td:nth-child(4),
+th:nth-child(6), td:nth-child(6),
+th:nth-child(8), td:nth-child(8),
+table .button {
+  white-space: nowrap;
+}
+
+/* Center only the dash "-" in the Photo column */
+td:nth-child(6):not(:has(a)) {
+  text-align: center;
+}
+
+/* Style "View Photo" link to match the navy theme */
+td:nth-child(6) a {
+  color: #1f3a5f;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+td:nth-child(6) a:hover {
+  color: #294d78;
+  text-decoration: underline;
+}
+
+/* Photo Preview Modal */
+.photo-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: rgba(15, 28, 46, 0.72);
+}
+
+.photo-modal.open {
+  display: flex;
+}
+
+.photo-modal-content {
+  position: relative;
+  max-width: 720px;
+  max-height: 85vh;
+  padding: 12px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.photo-modal-content img {
+  display: block;
+  max-width: 100%;
+  max-height: 78vh;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.photo-modal-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 34px;
+  height: 34px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background-color: #1f3a5f;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.2s;
+}
+
+.photo-modal-close:hover {
+  background-color: #b42318;
+}
+
+
+

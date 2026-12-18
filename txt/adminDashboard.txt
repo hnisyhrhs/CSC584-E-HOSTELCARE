@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard - E-Aduan Kolej</title>
+  <!-- Link to the CSS file shared by all pages -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Screen 7 - Dashboard (Admin). Database: COMPLAINT (created_at, resolved_at, block_name, status, assigned_technician_id), COMPLAINT_CATEGORY and USER. Only the 3 statistics required by the assignment are shown. -->
+  <!-- Screen 7 - Dashboard (Admin). -->
+  <div class="app-shell">
+    <aside class="sidebar">
+      <header class="header">
+        <h1>E-Aduan Kolej</h1>
+        <p>Hostel Maintenance &amp; Repair System</p>
+        <p>Logged in as: Admin Kolej (Admin)</p>
+      </header>
+      <nav class="menu">
+        <a href="admin-tickets.html">All Tickets</a>
+        <a class="active" href="admin-dashboard.html">Dashboard</a>
+        <a href="login.html">Logout</a>
+      </nav>
+    </aside>
+    <div class="page-main">
+  <main class="content">
+    <!-- This section shows statistic 1: average resolution time per block (resolved tickets only) -->
+    <section class="box">
+      <h2>Average Resolution Time per Block</h2>
+      <!-- Table with a bar: the longer the bar, the longer the average time -->
+      <table>
+        <tr>
+          <td width="120">Block A</td>
+          <td><div class="bar" style="width: 22%"></div></td>
+          <td width="100">10.0 hours</td>
+        </tr>
+        <tr>
+          <td width="120">Block B</td>
+          <td><div class="bar" style="width: 100%"></div></td>
+          <td width="100">46.0 hours</td>
+        </tr>
+        <tr>
+          <td width="120">Block C</td>
+          <td><div class="bar" style="width: 52%"></div></td>
+          <td width="100">24.0 hours</td>
+        </tr>
+        <tr>
+          <td width="120">Block D</td>
+          <td><div class="bar" style="width: 87%"></div></td>
+          <td width="100">40.0 hours</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- This section shows statistic 2: volume of tickets by category -->
+    <section class="box">
+      <h2>Volume of Tickets by Category</h2>
+      <table>
+        <tr>
+          <td width="200">Electrical (High priority, Electrical department)</td>
+          <td><div class="bar" style="width: 100%"></div></td>
+          <td width="100">6 tickets</td>
+        </tr>
+        <tr>
+          <td width="200">Plumbing (Medium priority, Plumbing department)</td>
+          <td><div class="bar" style="width: 50%"></div></td>
+          <td width="100">3 tickets</td>
+        </tr>
+        <tr>
+          <td width="200">Furniture (Low priority, Carpentry department)</td>
+          <td><div class="bar" style="width: 50%"></div></td>
+          <td width="100">3 tickets</td>
+        </tr>
+        <tr>
+          <td width="200">Door &amp; Lock (Medium priority, Carpentry department)</td>
+          <td><div class="bar" style="width: 33%"></div></td>
+          <td width="100">2 tickets</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- This section shows statistic 3: technician performance (resolved tickets only) -->
+    <section class="box">
+      <h2>Technician Performance</h2>
+      <table>
+        <tr>
+          <th>Technician</th>
+          <th>Department</th>
+          <th>Tickets Resolved</th>
+          <th>Average Resolution Time</th>
+        </tr>
+        <tr>
+          <td>Encik Razak</td>
+          <td>Electrical</td>
+          <td>3</td>
+          <td>9.3 hours</td>
+        </tr>
+        <tr>
+          <td>Encik Lim</td>
+          <td>Plumbing</td>
+          <td>2</td>
+          <td>22.0 hours</td>
+        </tr>
+        <tr>
+          <td>Encik Samad</td>
+          <td>Carpentry</td>
+          <td>2</td>
+          <td>72.0 hours</td>
+        </tr>
+      </table>
+    </section>
+  </main>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>My Tickets - E-Aduan Kolej</title>
+  <!-- Link to the CSS file shared by all pages -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Screen 4 - My Tickets (Student). Database: COMPLAINT of the logged-in student, joined with COMPLAINT_CATEGORY (priority, department) and USER (technician name). -->
+  <!-- Screen 4 - My Tickets (Student). -->
+  <div class="app-shell">
+    <aside class="sidebar">
+      <header class="header">
+        <h1>E-Aduan Kolej</h1>
+        <p>Hostel Maintenance &amp; Repair System</p>
+        <p>Logged in as: Aina Ahmad (Student)</p>
+      </header>
+      <nav class="menu">
+        <a href="student-report.html">Report Damage</a>
+        <a class="active" href="student-tickets.html">My Tickets</a>
+        <a href="login.html">Logout</a>
+      </nav>
+    </aside>
+    <div class="page-main">
+  <main class="content">
+    <!-- This section displays the complaints made by this student -->
+    <section class="box">
+      <h2>My Tickets</h2>
+      <!-- Table: one row for each complaint -->
+      <table>
+        <tr>
+          <th>ID</th>
+          <th>Category</th>
+          <th>Priority</th>
+          <th>Department</th>
+          <th>Location</th>
+          <th>Description</th>
+          <th>Status</th>
+          <th>Technician</th>
+          <th>Reported</th>
+        </tr>
+        <tr>
+          <td>#4</td>
+          <td>Electrical</td>
+          <td><span class="high">High</span></td>
+          <td>Electrical</td>
+          <td>Block A / A-101</td>
+          <td>Power socket sparks when used</td>
+          <td><span class="resolved">Resolved</span></td>
+          <td>Encik Razak</td>
+          <td>10 Nov 2026</td>
+        </tr>
+        <tr>
+          <td>#3</td>
+          <td>Furniture</td>
+          <td><span class="low">Low</span></td>
+          <td>Carpentry</td>
+          <td>Block A / A-101</td>
+          <td>Study chair leg is broken</td>
+          <td><span class="pending">Pending</span></td>
+          <td>Not assigned yet</td>
+          <td>21 Nov 2026</td>
+        </tr>
+        <tr>
+          <td>#1</td>
+          <td>Electrical</td>
+          <td><span class="high">High</span></td>
+          <td>Electrical</td>
+          <td>Block A / A-101</td>
+          <td>Ceiling light not working</td>
+          <td><span class="in-progress">In Progress</span></td>
+          <td>Encik Razak</td>
+          <td>18 Nov 2026</td>
+        </tr>
+      </table>
+      <!-- Button: opens the Report Damage page -->
+      <a class="button" href="student-report.html">Report Damage</a>
+    </section>
+  </main>
+    </div>
+  </div>
+
+</body>
+</html>

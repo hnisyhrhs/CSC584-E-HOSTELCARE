@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Department Tickets - E-Aduan Kolej</title>
+  <!-- Link to the CSS file shared by all pages -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Screen 5 - Department Tickets (Technician). Database: COMPLAINT where COMPLAINT_CATEGORY.department_id = USER.department_id. Start Work sets assigned_technician_id and status = In Progress. Mark Resolved sets status = Resolved and resolved_at. -->
+  <!-- Screen 5 - Department Tickets (Technician). -->
+  <div class="app-shell">
+    <aside class="sidebar">
+      <header class="header">
+        <h1>E-Aduan Kolej</h1>
+        <p>Hostel Maintenance &amp; Repair System</p>
+        <p>Logged in as: Encik Samad (Technician, Carpentry)</p>
+      </header>
+      <nav class="menu">
+        <a class="active" href="technician-tickets.html">Department Tickets</a>
+        <a href="login.html">Logout</a>
+      </nav>
+    </aside>
+    <div class="page-main">
+  <main class="content">
+    <!-- This section displays the complaints for the technician department -->
+    <section class="box">
+      <h2>Department Tickets</h2>
+      <!-- Table: complaints of this department. The Action column updates the status -->
+      <table>
+        <tr>
+          <th>ID</th>
+          <th>Category</th>
+          <th>Priority</th>
+          <th>Location</th>
+          <th>Description</th>
+          <th>Status</th>
+          <th>Reported</th>
+          <th>Action</th>
+        </tr>
+        <tr>
+          <td>#7</td>
+          <td>Door &amp; Lock</td>
+          <td><span class="medium">Medium</span></td>
+          <td>Block C / C-220</td>
+          <td>Door lock is jammed</td>
+          <td><span class="in-progress">In Progress</span></td>
+          <td>20 Nov 2026</td>
+          <td><a class="button" href="technician-tickets.html">Mark Resolved</a></td>
+        </tr>
+        <tr>
+          <td>#13</td>
+          <td>Door &amp; Lock</td>
+          <td><span class="medium">Medium</span></td>
+          <td>Block B / B-110</td>
+          <td>Window latch is broken</td>
+          <td><span class="pending">Pending</span></td>
+          <td>22 Nov 2026</td>
+          <td><a class="button" href="technician-tickets.html">Start Work</a></td>
+        </tr>
+        <tr>
+          <td>#3</td>
+          <td>Furniture</td>
+          <td><span class="low">Low</span></td>
+          <td>Block A / A-101</td>
+          <td>Study chair leg is broken</td>
+          <td><span class="pending">Pending</span></td>
+          <td>21 Nov 2026</td>
+          <td><a class="button" href="technician-tickets.html">Start Work</a></td>
+        </tr>
+        <tr>
+          <td>#8</td>
+          <td>Furniture</td>
+          <td><span class="low">Low</span></td>
+          <td>Block B / B-205</td>
+          <td>Wardrobe door is loose</td>
+          <td><span class="resolved">Resolved</span></td>
+          <td>08 Nov 2026</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td>#11</td>
+          <td>Furniture</td>
+          <td><span class="low">Low</span></td>
+          <td>Block D / D-102</td>
+          <td>Study table drawer is stuck</td>
+          <td><span class="resolved">Resolved</span></td>
+          <td>09 Nov 2026</td>
+          <td>-</td>
+        </tr>
+      </table>
+    </section>
+  </main>
+    </div>
+  </div>
+
+</body>
+</html>

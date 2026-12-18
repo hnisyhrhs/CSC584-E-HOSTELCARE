@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All Tickets - E-HostelCare</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 18px; }
+    .filters .field { flex: 1 1 150px; }
+    .filters label { display: block; margin-bottom: 6px; font-weight: bold; }
+    .filters select {
+      width: 100%;
+      padding: 9px 10px;
+      background: white;
+      border: 1px solid #bdc9d4;
+      border-radius: 6px;
+      font: inherit;
+    }
+    .filters .button { margin: 0; }
+    .note { margin: 0 0 14px; color: #596a7b; font-size: 13px; }
+  </style>
+</head>
+<body>
+
+ 
+  <div class="app-shell">
+    <aside class="sidebar">
+      <header class="header" style="text-align: center;">
+        <img src="img/logo.jpg.jpeg" alt="E-HostelCare Logo" class="sidebar-logo">
+        <h1>E-HostelCare</h1>
+      </header>
+      <nav class="menu">
+        <a href="studentticket.html">My Tickets</a>
+        <a class="active" href="studentdb.html">Dashboard</a>
+        <a href="login.html">Logout</a>
+      </nav>
+    </aside>
+
+    <div class="page-main">
+      <main class="content">
+
+        <div class="welcome-bar">
+          <div class="welcome-title">Welcome, Student</div>
+          <div class="session-pill">
+            <span class="role-text">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+              </svg>
+              Student
+            </span>
+          </div>
+        </div>
+
+        <section class="box">
+            <h2>COMPLAINT INFORMATION</h2>
+            <p class="note">Please complete the form below to report any maintenance or repair issues in your hostel.</p>
+
+            <form id="complaintForm">
+
+                <h3 class="form-heading">Student Information</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Student Name:</label>
+                        <input type="text" id="studentName" placeholder="Enter Name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Student ID:</label>
+                        <input type="text" id="studID" placeholder="202xxxxxx" required>
+                    </div>
+                </div>
+
+                <!--COMPLAINT DETAILS-->
+                <h3 class="form-heading">Complaint Details</h3>
+
+                <div class="complaint-grid">
+                    <div class="form-group">
+                        <label for="category">Complaint Category *</label>
+
+                        <select id="category" required>
+                            <option value="">Select Category</option>
+                            <option value="Electrical">Electrical</option>
+                            <option value="Plumbing">Plumbing</option>
+                            <option value="Furniture">Furniture</option>
+                            <option value="Door & Lock">Door &amp; Lock</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="block">Hostel Block *</label>
+
+                            <select id="block" required>
+                                <option value="">Select Block</option>
+                                <option>Block A</option>
+                                <option>Block B</option>
+                                <option>Block C</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="room">Room Number *</label>
+                        <input type="text" id="room" placeholder="Example: A-101" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Complaint Description *</label>
+
+                        <textarea id="description" rows="5" placeholder="Describe the problem in detail..."required></textarea>
+                    </div>
+                </div>
+
+                    <h3 class="form-heading">Complaint Schedule</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="startTime">Start Time *</label>
+                            <input type="datetime-local" id="startTime" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="endTime">End Time *</label>
+                            <input type="datetime-local" id="endTime" required>
+                        </div>
+
+                    </div>
+
+                    <!-- COMPLAINT STATUS -->
+                    <input type="hidden" id="complaintStatus" value="Pending">
+
+                    <div class="form-group">
+                        <label for="image">Upload Image (Optional)</label>
+                        <input type="file" id="image" accept="image/*">
+                        <small>Upload an image of the reported problem if available.</small>
+                    </div>
+
+                    <div class="form-buttons student-buttons">
+                        <button type="reset" class="reset-btn">Clear Form</button>
+                        <button type="submit" class="button">Submit Complaint</button>
+                    </div>
+
+                    <p id="formMessage" class="form-message"></p>
+
+            </form>
+
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function showMessage(text) {
+      document.getElementById('message').textContent = text;
+    }
+
+    
+   document.getElementById("complaintForm")
+    .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        var studentName = document.getElementById("studentName").value;
+        var studID = document.getElementById("studID").value;
+        var category = document.getElementById("category").value;
+        var block = document.getElementById("block").value;
+        var roomNumber = document.getElementById("room").value;
+        var description = document.getElementById("description").value;
+        var startTime = document.getElementById("startTime").value;
+        var endTime = document.getElementById("endTime").value;
+
+        if (new Date(endTime) <= new Date(startTime)) {
+            alert("End time must be later than start time!");
+            return;
+        }
+
+        var complaintData = {
+            studentName: studentName,
+            studID: studID,
+            category: category,
+            block: block,
+            roomNumber: roomNumber,
+            description: description,
+            startTime: startTime,
+            endTime: endTime,
+            complaintStatus: "Pending"
+        };
+
+        // SAVE COMPLAINT
+        var complaints = JSON.parse(localStorage.getItem("complaints")) || [];
+
+        complaints.push(complaintData);
+
+        localStorage.setItem("complaints", JSON.stringify(complaints));
+
+        // SUCCESS MESSAGE
+        alert("Complaint submitted successfully!");
+
+        // GO TO STUDENT TICKET PAGE
+        window.location.href = "studentticket.html";
+
+    });
+
+
+    // CLEAR FORM
+    document.getElementById("complaintForm")
+    .addEventListener("reset", function() {
+
+        document.getElementById("formMessage").textContent = "";
+
+    });
+
+   
+
+
+    
+    
+
+
+  </script>
+
+</body>
+
+
+
+</html>

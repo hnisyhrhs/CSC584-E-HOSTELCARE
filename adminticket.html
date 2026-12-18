@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All Tickets - E-HostelCare</title>
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 18px; }
+    .filters .field { flex: 1 1 150px; }
+    .filters label { display: block; margin-bottom: 6px; font-weight: bold; }
+    .filters select {
+      width: 100%;
+      padding: 9px 10px;
+      background: white;
+      border: 1px solid #bdc9d4;
+      border-radius: 6px;
+      font: inherit;
+    }
+    .filters .button { margin: 0; }
+    .note { margin: 0 0 14px; color: #596a7b; font-size: 13px; }
+  </style>
+</head>
+<body>
+
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <header class="header" style="text-align: center;">
+        <img src="img/logo.jpg.jpeg" alt="E-HostelCare Logo" class="sidebar-logo">
+        <h1>E-HostelCare</h1>
+      </header>
+      <nav class="menu">
+        <a class="active" href="adminticket.html">All Tickets</a>
+        <a href="admindb.html">Dashboard</a>
+        <a href="login.html">Logout</a>
+      </nav>
+    </aside>
+
+    <div class="page-main">
+      <main class="content">
+
+        <div class="welcome-bar">
+          <div class="welcome-title">Welcome, Admin</div>
+          <div class="session-pill">
+            <span class="role-text">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+              </svg>
+              Admin
+            </span>
+          </div>
+        </div>
+
+        
+        <section class="box">
+          <h2>Filter Tickets</h2>
+          <form class="filters" onsubmit="return applyFilter()" onreset="setTimeout(applyFilter, 0)">
+            <div class="field">
+              <label for="status">Status</label>
+              <select id="status" name="status">
+                <option value="">All</option>
+                <option>Pending</option>
+                <option>In Progress</option>
+                <option>Resolved</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="category">Category</label>
+              <select id="category" name="category">
+                <option value="">All</option>
+                <option>Electrical</option>
+                <option>Plumbing</option>
+                <option>Furniture</option>
+                <option>Door &amp; Lock</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="block">Block</label>
+              <select id="block" name="block">
+                <option value="">All</option>
+                <option>Block A</option>
+                <option>Block B</option>
+                <option>Block C</option>
+                <option>Block D</option>
+              </select>
+            </div>
+            <button class="button" type="submit">Apply filter</button>
+            <button class="button button-light" type="reset">Reset</button>
+          </form>
+        </section>
+
+        <section class="box">
+          <h2>All Tickets</h2>
+          <p class="note">Delete a ticket only when it is a duplicate report. Priority and department are set automatically from the category.</p>
+          <p id="message" class="note" role="status"></p>
+          <table id="ticketTable">
+            <tr>
+              <th>ID</th>
+              <th>Student</th>
+              <th>Category</th>
+              <th>Priority</th>
+              <th>Department</th>
+              <th>Location</th>
+              <th>Description</th>
+              <th>Technician</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+            <tr>
+              <td>#1</td>
+              <td>Aina</td>
+              <td>Electrical</td>
+              <td><span class="high">High</span></td>
+              <td>Electrical</td>
+              <td>Block A / A-101</td>
+              <td>Ceiling light not working</td>
+              <td>Encik Razak</td>
+              <td><span class="in-progress">In Progress</span></td>
+              <td><a class="button button-red" href="#" onclick="return deleteTicket(this, 1)">Delete</a></td>
+            </tr>
+            <tr>
+              <td>#2</td>
+              <td>Haziq</td>
+              <td>Plumbing</td>
+              <td><span class="medium">Medium</span></td>
+              <td>Plumbing</td>
+              <td>Block B / B-205</td>
+              <td>Bathroom tap is leaking</td>
+              <td>Encik Lim</td>
+              <td><span class="resolved">Resolved</span></td>
+              <td><a class="button button-red" href="#" onclick="return deleteTicket(this, 2)">Delete</a></td>
+            </tr>
+            <tr>
+              <td>#3</td>
+              <td>Aina</td>
+              <td>Furniture</td>
+              <td><span class="low">Low</span></td>
+              <td>Carpentry</td>
+              <td>Block A / A-101</td>
+              <td>Study chair leg is broken</td>
+              <td>-</td>
+              <td><span class="pending">Pending</span></td>
+              <td><a class="button button-red" href="#" onclick="return deleteTicket(this, 3)">Delete</a></td>
+            </tr>
+            <tr>
+              <td>#4</td>
+              <td>Aina</td>
+              <td>Electrical</td>
+              <td><span class="high">High</span></td>
+              <td>Electrical</td>
+              <td>Block A / A-101</td>
+              <td>Power socket sparks when used</td>
+              <td>Encik Razak</td>
+              <td><span class="resolved">Resolved</span></td>
+              <td><a class="button button-red" href="#" onclick="return deleteTicket(this, 4)">Delete</a></td>
+            </tr>
+            <tr>
+              <td>#5</td>
+              <td>Farah</td>
+              <td>Door &amp; Lock</td>
+              <td><span class="medium">Medium</span></td>
+              <td>Carpentry</td>
+              <td>Block C / C-310</td>
+              <td>Room door lock is jammed</td>
+              <td>-</td>
+              <td><span class="pending">Pending</span></td>
+              <td><a class="button button-red" href="#" onclick="return deleteTicket(this, 5)">Delete</a></td>
+            </tr>
+          </table>
+          <a class="button" href="admindb.html">Go to Dashboard</a>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function showMessage(text) {
+      document.getElementById('message').textContent = text;
+    }
+
+    function deleteTicket(link, id) {
+      if (!confirm('Delete ticket #' + id + '? This cannot be undone.')) return false;
+      var row = link.closest('tr');
+      row.parentNode.removeChild(row);
+      showMessage('Ticket #' + id + ' deleted.');
+      return false;
+    }
+
+    function applyFilter() {
+      var status = document.getElementById('status').value;
+      var category = document.getElementById('category').value;
+      var block = document.getElementById('block').value;
+      var rows = document.querySelectorAll('#ticketTable tr');
+      var shown = 0;
+      for (var i = 1; i < rows.length; i++) {
+        var cells = rows[i].cells;
+        var ok = (!status || cells[8].textContent.trim() === status) &&
+                 (!category || cells[2].textContent.trim() === category) &&
+                 (!block || cells[5].textContent.indexOf(block) === 0);
+        rows[i].style.display = ok ? '' : 'none';
+        if (ok) shown++;
+      }
+      showMessage(shown ? '' : 'No tickets match this filter.');
+      return false;
+    }
+  </script>
+
+</body>
+</html>

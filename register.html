@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Registration - HostelCare</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+
+  <header class="auth-header">
+    <a class="auth-brand" href="login.html">
+      <img src="img/logo.jpg.jpeg" alt="E-HostelCare" width="48" height="48">
+      <span class="auth-brand-text">
+        <span class="auth-brand-name">E-HostelCare</span>
+        <span class="auth-brand-tagline">Hostel Maintenance &amp; Repair System</span>
+      </span>
+    </a>
+    <nav class="auth-nav" aria-label="Main navigation">
+      <a href="login.html">Login</a>
+      <a class="active" href="register.html" aria-current="page">Register</a>
+    </nav>
+  </header>
+
+  <main class="auth-layout">
+    <div class="auth-content">
+      <section class="auth-welcome" aria-labelledby="welcome-title">
+        <h2 id="welcome-title">New Here?</h2>
+        <p><span class="highlight">Get Started</span> by creating your student account to report and track hostel issues.</p>
+      </section>
+      <section class="auth-card" aria-labelledby="registration-title">
+        <p class="auth-label">STUDENT REGISTRATION</p>
+        <h2 id="registration-title">Create Your Student Account</h2>
+
+        <form class="form auth-form" action="login.html">
+          <label for="student-email">Email</label>
+          <input id="student-email" name="email" type="email" required>
+
+          <label for="student-id">Student ID</label>
+          <input id="student-id" name="studentId" type="text" autocomplete="username">
+
+          <label for="student-password">Password</label>
+          <input id="student-password" name="password" type="password" autocomplete="new-password">
+
+          <label for="confirm-password">Confirm Password</label>
+          <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password">
+
+          <div class="auth-actions">
+            <button class="button" type="submit">Register</button>
+            <a class="button button-light" href="login.html">Cancel</a>
+          </div>
+          <p class="account-link">Already have an account? <a href="login.html">Login here</a></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+</body>
+</html>

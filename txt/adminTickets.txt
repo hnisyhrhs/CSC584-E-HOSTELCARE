@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>All Tickets - E-Aduan Kolej</title>
+  <!-- Link to the CSS file shared by all pages -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Screen 6 - All Tickets (Admin). Database: complaints joined with student, category, department and technician details. -->
+  <!-- Screen 6 - All Tickets (Admin). -->
+  <div class="app-shell">
+    <aside class="sidebar">
+      <header class="header">
+        <h1>E-Aduan Kolej</h1>
+        <p>Hostel Maintenance &amp; Repair System</p>
+        <p>Logged in as: Admin Kolej (Admin)</p>
+      </header>
+      <nav class="menu">
+        <a class="active" href="admin-tickets.html">All Tickets</a>
+        <a href="admin-dashboard.html">Dashboard</a>
+        <a href="login.html">Logout</a>
+      </nav>
+    </aside>
+    <div class="page-main">
+  <main class="content">
+    <!-- This section displays all complaints in the system -->
+    <section class="box">
+      <h2>All Tickets</h2>
+      <!-- Table: one row for each complaint -->
+      <table>
+        <tr>
+          <th>ID</th>
+          <th>Student</th>
+          <th>Category</th>
+          <th>Priority</th>
+          <th>Department</th>
+          <th>Location</th>
+          <th>Description</th>
+          <th>Technician</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+        <tr>
+          <td>#1</td>
+          <td>Aina</td>
+          <td>Electrical</td>
+          <td><span class="high">High</span></td>
+          <td>Electrical</td>
+          <td>Block A / A-101</td>
+          <td>Ceiling light not working</td>
+          <td>Encik Razak</td>
+          <td><span class="in-progress">In Progress</span></td>
+          <td><a class="button button-red" href="admin-tickets.html">Delete</a></td>
+        </tr>
+        <tr>
+          <td>#4</td>
+          <td>Aina</td>
+          <td>Electrical</td>
+          <td><span class="high">High</span></td>
+          <td>Electrical</td>
+          <td>Block A / A-101</td>
+          <td>Power socket sparks when used</td>
+          <td>Encik Razak</td>
+          <td><span class="resolved">Resolved</span></td>
+          <td><a class="button button-red" href="admin-tickets.html">Delete</a></td>
+        </tr>
+        <tr>
+          <td>#3</td>
+          <td>Aina</td>
+          <td>Furniture</td>
+          <td><span class="low">Low</span></td>
+          <td>Carpentry</td>
+          <td>Block A / A-101</td>
+          <td>Study chair leg is broken</td>
+          <td>-</td>
+          <td><span class="pending">Pending</span></td>
+          <td><a class="button button-red" href="admin-tickets.html">Delete</a></td>
+        </tr>
+        <tr>
+          <td>#2</td>
+          <td>Haziq</td>
+          <td>Plumbing</td>
+          <td><span class="medium">Medium</span></td>
+          <td>Plumbing</td>
+          <td>Block B / B-205</td>
+          <td>Bathroom tap is leaking</td>
+          <td>Encik Lim</td>
+          <td><span class="resolved">Resolved</span></td>
+          <td><a class="button button-red" href="admin-tickets.html">Delete</a></td>
+        </tr>
+      </table>
+      <!-- Button: opens the Dashboard -->
+      <a class="button" href="admin-dashboard.html">Go to Dashboard</a>
+    </section>
+  </main>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Report Damage - E-Aduan Kolej</title>
+  <!-- Link to the CSS file shared by all pages -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Screen 3 - Report Damage (Student). Database: COMPLAINT(student_id, category_id, block_name, room_no, description, status = Pending, created_at). Priority and department come from COMPLAINT_CATEGORY, not from the student. -->
+  <!-- Screen 3 - Report Damage (Student). -->
+  <div class="app-shell">
+    <aside class="sidebar">
+      <header class="header">
+        <h1>E-Aduan Kolej</h1>
+        <p>Hostel Maintenance &amp; Repair System</p>
+        <p>Logged in as: Aina Ahmad (Student)</p>
+      </header>
+      <nav class="menu">
+        <a class="active" href="student-report.html">Report Damage</a>
+        <a href="student-tickets.html">My Tickets</a>
+        <a href="login.html">Logout</a>
+      </nav>
+    </aside>
+    <div class="page-main">
+  <main class="content">
+    <!-- This section contains the form to report a damage -->
+    <section class="box">
+      <h2>Report Damage</h2>
+      <p>Priority and technical department are set automatically from the category.</p>
+      <!-- Form: creates a new complaint, then goes to My Tickets -->
+      <form class="form" action="student-tickets.html">
+        <label>Block</label>
+        <select>
+          <option>Block A</option>
+          <option>Block B</option>
+          <option>Block C</option>
+          <option>Block D</option>
+        </select>
+
+        <label>Room No.</label>
+        <input type="text" placeholder="e.g. A-101">
+
+        <label>Damage Category</label>
+        <select>
+          <option>Electrical</option>
+          <option>Plumbing</option>
+          <option>Furniture</option>
+          <option>Door &amp; Lock</option>
+        </select>
+
+        <label>Description</label>
+        <textarea placeholder="Describe the damage"></textarea>
+
+        <!-- Submit button saves the complaint. Cancel goes back to My Tickets -->
+        <button class="button" type="submit">Submit</button>
+        <a class="button button-light" href="student-tickets.html">Cancel</a>
+      </form>
+    </section>
+  </main>
+    </div>
+  </div>
+
+</body>
+</html>
+

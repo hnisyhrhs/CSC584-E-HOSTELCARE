@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - E-HostelCare</title>
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .summary { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; }
+    .summary .card {
+      flex: 1 1 160px;
+      padding: 16px 18px;
+      background-color: white;
+      border: 1px solid #dce3e9;
+      border-radius: 8px;
+      box-shadow: 0 3px 12px rgba(31, 58, 95, 0.08);
+    }
+    .card .number { display: block; font-size: 28px; font-weight: bold; color: #1f3a5f; }
+    .card .label { color: #596a7b; font-size: 13px; }
+    .note { margin: 0 0 14px; color: #596a7b; font-size: 13px; }
+  </style>
+</head>
+<body>
+
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <header class="header" style="text-align: center;">
+        <img src="img/logo.jpg.jpeg" alt="E-HostelCare Logo" class="sidebar-logo">
+        <h1>E-HostelCare</h1>
+      </header>
+      <nav class="menu">
+        <a href="adminticket.html">All Tickets</a>
+        <a class="active" href="admindb.html">Dashboard</a>
+        <a href="login.html">Logout</a>
+      </nav>
+    </aside>
+
+    <div class="page-main">
+      <main class="content">
+
+        <div class="welcome-bar">
+          <div class="welcome-title">Welcome, Admin</div>
+          <div class="session-pill">
+            <span class="role-text">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+              </svg>
+              Admin
+            </span>
+          </div>
+        </div>
+
+        
+        <section class="summary">
+          <div class="card"><span class="number">3</span><span class="label">Pending</span></div>
+          <div class="card"><span class="number">4</span><span class="label">In Progress</span></div>
+          <div class="card"><span class="number">7</span><span class="label">Resolved</span></div>
+        </section>
+
+        <section class="box">
+          <h2>Average Resolution Time per Block</h2>
+          <table>
+            <tr>
+              <td width="120">Block A</td>
+              <td><div class="bar" style="width: 22%"></div></td>
+              <td width="100">10.0 hours</td>
+            </tr>
+            <tr>
+              <td width="120">Block B</td>
+              <td><div class="bar" style="width: 100%"></div></td>
+              <td width="100">46.0 hours</td>
+            </tr>
+            <tr>
+              <td width="120">Block C</td>
+              <td><div class="bar" style="width: 52%"></div></td>
+              <td width="100">24.0 hours</td>
+            </tr>
+            <tr>
+              <td width="120">Block D</td>
+              <td><div class="bar" style="width: 87%"></div></td>
+              <td width="100">40.0 hours</td>
+            </tr>
+          </table>
+        </section>
+
+        <section class="box">
+          <h2>Volume of Tickets by Category</h2>
+          <table>
+            <tr>
+              <td width="220">Electrical <span class="high">High</span><br>Electrical department</td>
+              <td><div class="bar" style="width: 100%"></div></td>
+              <td width="100">6 tickets</td>
+            </tr>
+            <tr>
+              <td width="220">Plumbing <span class="medium">Medium</span><br>Plumbing department</td>
+              <td><div class="bar" style="width: 50%"></div></td>
+              <td width="100">3 tickets</td>
+            </tr>
+            <tr>
+              <td width="220">Furniture <span class="low">Low</span><br>Carpentry department</td>
+              <td><div class="bar" style="width: 50%"></div></td>
+              <td width="100">3 tickets</td>
+            </tr>
+            <tr>
+              <td width="220">Door &amp; Lock <span class="medium">Medium</span><br>Carpentry department</td>
+              <td><div class="bar" style="width: 33%"></div></td>
+              <td width="100">2 tickets</td>
+            </tr>
+          </table>
+        </section>
+
+        <section class="box">
+          <h2>Technician Performance</h2>
+          <table>
+            <tr>
+              <th>Technician</th>
+              <th>Department</th>
+              <th>Tickets Resolved</th>
+              <th>Average Resolution Time</th>
+            </tr>
+            <tr>
+              <td>Encik Razak</td>
+              <td>Electrical</td>
+              <td>3</td>
+              <td>9.3 hours</td>
+            </tr>
+            <tr>
+              <td>Encik Lim</td>
+              <td>Plumbing</td>
+              <td>2</td>
+              <td>22.0 hours</td>
+            </tr>
+            <tr>
+              <td>Encik Samad</td>
+              <td>Carpentry</td>
+              <td>2</td>
+              <td>72.0 hours</td>
+            </tr>
+          </table>
+        </section>
+
+        <a class="button" href="adminticket.html">Back to All Tickets</a>
+
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>
