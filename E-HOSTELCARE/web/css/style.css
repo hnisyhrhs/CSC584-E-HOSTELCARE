@@ -1,0 +1,760 @@
+
+/* =====================================================
+   E-HostelCare - one shared stylesheet
+   1. Base and dashboard layout
+   2. Forms and buttons
+   3. Tables, badges and bars
+   4. Dashboard extras (welcome bar, sidebar logo)
+   5. Login and register pages
+   6. Submit complaint form
+   7. Responsive design
+===================================================== */
+
+/* ---------- 1. Base and dashboard layout ---------- */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #263445;
+    /* One background for every page: soft sky and a campus skyline at the bottom */
+    background-color: #e3ecf6;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 260' preserveAspectRatio='none'%3E%3Cpath fill='%231f3a5f' fill-opacity='0.10' d='M0 260v-108h95v108zM101 260v-82h104v82zM211 260v-94h63v94zM280 260v-84h100v84zM386 260v-124h118v124zM510 260v-92h58v92zM574 260v-177h109v177zM689 260v-131h62v131zM757 260v-178h65v178zM828 260v-101h61v101zM895 260v-85h82v85zM983 260v-82h104v82zM1093 260v-81h82v81zM1181 260v-144h71v144zM1258 260v-106h107v106zM1371 260v-100h123v100zM1500 260v-116h93v116zM1599 260v-118h67v118z'/%3E%3Cpath fill='%231f3a5f' fill-opacity='0.14' d='M30 260v-52h121v52zM157 260v-48h144v48zM307 260v-119h81v119zM394 260v-103h100v103zM500 260v-94h142v94zM648 260v-99h114v99zM768 260v-86h132v86zM906 260v-71h112v71zM1024 260v-71h97v71zM1127 260v-113h84v113zM1217 260v-107h112v107zM1335 260v-83h137v83zM1478 260v-76h131v76z'/%3E%3C/svg%3E"),
+        radial-gradient(circle at 85% 12%, rgba(240, 180, 41, 0.30), transparent 30%),
+        linear-gradient(180deg, #f4f8fc 0%, #d9e5f2 100%);
+    background-size: 100% 260px, auto, auto;
+    background-position: bottom center, 0 0, 0 0;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.app-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    flex: 0 0 230px;
+    width: 230px;
+    min-height: 100vh;
+    padding: 24px 16px;
+    color: white;
+    background-color: #1f3a5f;
+}
+
+.sidebar .header {
+    padding: 0 8px 24px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.header p {
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu a {
+    display: block;
+    padding: 10px 12px;
+    color: #edf3f8;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.menu a:hover,
+.menu a.active {
+    color: #1f3a5f;
+    background-color: white;
+}
+
+.page-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.content {
+    width: min(1300px, calc(100% - 48px));
+    margin: 24px auto;
+    padding: 0;
+}
+
+.content h2 {
+    margin-top: 0;
+    color: #1f3a5f;
+    font-size: 18px;
+}
+
+.box {
+    margin-bottom: 20px;
+    padding: 22px;
+    overflow-x: auto;
+    background-color: white;
+    border: 1px solid #dce3e9;
+    border-radius: 8px;
+    box-shadow: 0 3px 12px rgba(31, 58, 95, 0.08);
+}
+
+/* ---------- 2. Forms and buttons ---------- */
+
+.form {
+    width: 100%;
+}
+
+.form label {
+    display: block;
+    margin: 0 0 6px;
+    font-weight: bold;
+}
+
+.form input,
+.form select,
+.form textarea {
+    width: 100%;
+    margin: 0 0 16px;
+    padding: 9px 10px;
+    color: inherit;
+    background: white;
+    border: 1px solid #bdc9d4;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.form textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.hint,
+.error {
+    margin: -8px 0 16px;
+    font-size: 12px;
+}
+
+.hint {
+    color: #596a7b;
+}
+
+.error {
+    color: #b42318;
+}
+
+.button {
+    display: inline-block;
+    margin: 0 6px 0 0;
+    padding: 9px 16px;
+    color: white;
+    background-color: #1f3a5f;
+    border: 1px solid #1f3a5f;
+    border-radius: 6px;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.button:hover {
+    background-color: #294d78;
+}
+
+.button-light {
+    color: #1f3a5f;
+    background-color: white;
+}
+
+.button-light:hover {
+    background-color: #edf3f8;
+}
+
+.button-red {
+    background-color: #b42318;
+    border-color: #b42318;
+}
+
+table .button {
+    margin: 0;
+}
+
+.account-link {
+    margin: 16px 0 0;
+    color: #596a7b;
+}
+
+.account-link a {
+    color: #1f3a5f;
+    font-weight: bold;
+}
+
+/* ---------- 3. Tables, badges and bars ---------- */
+
+table {
+    width: 100%;
+    margin-bottom: 16px;
+    border-spacing: 0;
+    border: 1px solid #d7e0e8;
+    border-radius: 8px;
+    font-size: 13px;
+    overflow: hidden;
+}
+
+th,
+td {
+    padding: 10px;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid #d7e0e8;
+}
+
+th {
+    color: white;
+    background-color: #1f3a5f;
+}
+
+td {
+    background-color: white;
+}
+
+tr:last-child td {
+    border-bottom: 0;
+}
+
+tr:nth-child(even) td {
+    background-color: #f7f9fb;
+}
+
+.pending,
+.in-progress,
+.resolved,
+.high,
+.medium,
+.low {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.pending,
+.medium {
+    color: #8a5700;
+    background-color: #fff2cc;
+}
+
+.in-progress {
+    color: #14528a;
+    background-color: #e4f1fb;
+}
+
+.resolved {
+    color: #246b36;
+    background-color: #e5f4e9;
+}
+
+.high {
+    color: #a5221b;
+    background-color: #fde9e7;
+}
+
+.low {
+    color: #4d5966;
+    background-color: #edf1f4;
+}
+
+.bar {
+    height: 18px;
+    background-color: #1f3a5f;
+    border-radius: 4px;
+}
+
+/* ---------- 4. Dashboard extras ---------- */
+
+.welcome-bar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.welcome-title {
+    margin: 0;
+    color: #1f3a5f;
+    font-size: 25px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.session-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 18px;
+    background-color: white;
+    border: 1px solid #dce3e9;
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(31, 58, 95, 0.05);
+    font-size: 13px;
+}
+
+.role-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #1f3a5f;
+    font-weight: bold;
+}
+
+.pill-divider {
+    width: 1px;
+    height: 16px;
+    background-color: #dce3e9;
+}
+
+.dept-text {
+    color: #596a7b;
+    font-weight: bold;
+}
+
+.sidebar-logo {
+    display: block;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 12px;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.logo-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 12px;
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 14px;
+}
+
+/* ---------- 5. Login and register pages ---------- */
+
+.auth-page {
+    min-height: 100vh;
+}
+
+.auth-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 76px;
+    padding: 16px 32px;
+    color: white;
+    background: linear-gradient(90deg, #1f3a5f 0%, #2a4f80 100%);
+}
+
+.auth-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+}
+
+.auth-brand img {
+    width: auto;
+    height: 40px;
+}
+
+.auth-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.auth-brand-name {
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.auth-brand-tagline {
+    color: #edf3f8;
+    font-size: 12px;
+}
+
+.auth-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.auth-nav a {
+    padding: 9px 14px;
+    color: #ffffff;
+    border-radius: 6px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.auth-nav a:hover:not(.active) {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.auth-nav a.active {
+    color: #1f3a5f;
+    background-color: #ffffff;
+}
+
+.auth-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    min-height: calc(100vh - 76px);
+    padding: 28px 16px 32px;
+}
+
+.auth-content {
+    width: 100%;
+    max-width: 680px;
+}
+
+.auth-welcome {
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.auth-welcome h1,
+.auth-welcome h2 {
+    margin: 0 0 8px;
+    color: #1f3a5f;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.auth-welcome p {
+    margin: 0;
+    color: #5a6a85;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.auth-welcome .highlight {
+    color: #1f3a5f;
+    font-weight: 600;
+}
+
+.auth-card {
+    width: 100%;
+    margin-bottom: 48px;
+    padding: 36px 40px;
+    background-color: white;
+    border: 1px solid #dce3e9;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(31, 58, 95, 0.09);
+}
+
+.auth-label {
+    margin: 0 0 9px;
+    color: #596a7b;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.auth-card h2 {
+    margin: 0 0 26px;
+    font-size: 23px;
+    line-height: 1.3;
+}
+
+/* Auth forms and buttons */
+
+.role-options legend {
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.auth-form .role-options {
+    margin: 0 0 18px;
+    padding: 0;
+    border: 0;
+}
+
+.auth-form .role-options-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.auth-form .role-options-list label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.auth-form .role-options-list input {
+    width: auto;
+    margin: 0;
+    accent-color: #1f3a5f;
+}
+
+.auth-form > label {
+    margin-bottom: 7px;
+    color: #263445;
+}
+
+.auth-form > input {
+    min-height: 46px;
+    margin-bottom: 19px;
+    padding: 12px 14px;
+    font-size: 15px;
+}
+
+.auth-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 2px;
+}
+
+.auth-actions .button {
+    min-width: 104px;
+    margin: 0;
+    text-align: center;
+}
+
+.auth-form .button {
+    padding: 11px 22px;
+    font-size: 15px;
+}
+
+.auth-form .account-link {
+    margin: 20px 0 0;
+    color: #596a7b;
+}
+
+.auth-form .account-link a {
+    color: #1f3a5f;
+    font-weight: bold;
+}
+
+/* ---------- 6. Submit complaint form ---------- */
+
+.form-heading {
+    color: #203b5b;
+    font-size: 17px;
+    margin-top: 25px;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #d8dee5;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-weight: bold;
+    color: #26384c;
+    margin-bottom: 9px;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #bdc9d4;
+    border-radius: 6px;
+    font-size: 14px;
+    background: white;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #203b5b;
+}
+
+.form-group input[readonly] {
+    background: #edf0f3;
+    color: #687788;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group small {
+    margin-top: 7px;
+    color: #788492;
+    font-size: 12px;
+}
+
+/* Form buttons */
+
+.form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.submit-btn,
+.reset-btn {
+    padding: 12px 22px;
+    border-radius: 6px;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.submit-btn {
+    background: #203b5b;
+    color: white;
+}
+
+.submit-btn:hover {
+    background: #31577e;
+}
+
+.reset-btn {
+    background: #e3e7ec;
+    color: #26384c;
+}
+
+.reset-btn:hover {
+    background: #cbd2da;
+}
+
+/* Form message */
+
+.form-message {
+    margin-top: 18px;
+    color: #287448;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Complaint grid */
+
+.complaint-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.complaint-grid .form-group {
+    margin-bottom: 0;
+}
+
+.complaint-grid textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ---------- 7. Responsive design ---------- */
+
+@media (max-width: 760px) {
+    .auth-card {
+        padding: 32px 30px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+    }
+
+    .submit-btn,
+    .reset-btn {
+        width: 100%;
+    }
+
+    .student-buttons {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .complaint-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .auth-header {
+        min-height: 68px;
+        padding: 10px 16px;
+    }
+
+    .auth-brand-tagline {
+        display: none;
+    }
+
+    .auth-nav {
+        gap: 2px;
+    }
+
+    .auth-nav a {
+        padding: 9px 10px;
+        font-size: 13px;
+    }
+
+    .auth-layout {
+        min-height: calc(100vh - 68px);
+    }
+
+    .auth-card {
+        padding: 24px 20px;
+    }
+
+    .auth-card h2 {
+        font-size: 21px;
+    }
+}
