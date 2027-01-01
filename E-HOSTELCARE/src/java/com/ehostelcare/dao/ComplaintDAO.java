@@ -1,4 +1,3 @@
-
 package com.ehostelcare.dao;
 
 import com.ehostelcare.connection.DBConnection;

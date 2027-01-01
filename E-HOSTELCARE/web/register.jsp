@@ -1,7 +1,7 @@
-
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,7 +12,9 @@
 <body class="auth-page">
 
     <header class="auth-header">
+
         <a class="auth-brand" href="login.jsp">
+
             <img src="img/logo.jpg.jpeg"
                  alt="E-HostelCare"
                  width="48"
@@ -24,6 +26,7 @@
                     Hostel Maintenance &amp; Repair System
                 </span>
             </span>
+
         </a>
 
         <nav class="auth-nav" aria-label="Main navigation">
@@ -32,12 +35,15 @@
                 Register
             </a>
         </nav>
+
     </header>
 
     <main class="auth-layout">
+
         <div class="auth-content">
 
             <section class="auth-welcome" aria-labelledby="welcome-title">
+
                 <h2 id="welcome-title">New Here?</h2>
 
                 <p>
@@ -45,6 +51,7 @@
                     by creating your student account to report and track
                     hostel issues.
                 </p>
+
             </section>
 
             <section class="auth-card" aria-labelledby="registration-title">
@@ -56,29 +63,41 @@
                 </h2>
 
                 <% if ("empty".equals(request.getParameter("status"))) { %>
+
                     <p class="error-message">
                         Please fill in all required fields.
                     </p>
 
-                <% } else if ("mismatch".equals(request.getParameter("status"))) { %>
+                <% } else if ("weakpassword".equals(request.getParameter("status"))) { %>
+
                     <p class="error-message">
-                        Passwords do not match.
+                        Password must be at least 8 characters long.
+                    </p>
+
+                <% } else if ("mismatch".equals(request.getParameter("status"))) { %>
+
+                    <p class="error-message">
+                        Passwords do not match!
                     </p>
 
                 <% } else if ("exists".equals(request.getParameter("status"))) { %>
+
                     <p class="error-message">
                         This email is already registered.
                     </p>
 
                 <% } else if ("success".equals(request.getParameter("status"))) { %>
+
                     <p class="success-message">
-                        Registration successful! You can now log in.
+                        Registration successful!
                     </p>
 
                 <% } else if ("failed".equals(request.getParameter("status"))) { %>
+
                     <p class="error-message">
                         Registration failed. Please try again.
                     </p>
+
                 <% } %>
 
                 <form class="form auth-form"
@@ -86,6 +105,7 @@
                       method="POST">
 
                     <label for="student-name">Student Name</label>
+
                     <input
                         id="student-name"
                         name="studName"
@@ -93,6 +113,7 @@
                         required>
 
                     <label for="student-email">Email</label>
+
                     <input
                         id="student-email"
                         name="studEmail"
@@ -100,18 +121,22 @@
                         required>
 
                     <label for="student-password">Password</label>
+
                     <input
                         id="student-password"
                         name="studPassword"
                         type="password"
+                        minlength="8"
                         autocomplete="new-password"
                         required>
 
                     <label for="confirm-password">Confirm Password</label>
+
                     <input
                         id="confirm-password"
                         name="confirmPassword"
                         type="password"
+                        minlength="8"
                         autocomplete="new-password"
                         required>
 
@@ -138,6 +163,7 @@
             </section>
 
         </div>
+
     </main>
 
 </body>
