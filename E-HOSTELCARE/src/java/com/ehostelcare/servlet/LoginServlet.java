@@ -89,7 +89,7 @@ public class LoginServlet extends HttpServlet {
                 session.setAttribute("adminID", admin.getAdminID());
                 session.setAttribute("adminName", admin.getAdminName());
 
-                response.sendRedirect("admindb.html");
+                response.sendRedirect("AdminDbServlet");
                 return;
             }
         }
