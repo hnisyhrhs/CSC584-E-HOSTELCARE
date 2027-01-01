@@ -1,0 +1,35 @@
+<%-- VIEW: header dan menu yang dikongsi. h() tukar simbol HTML supaya input user tak jadi code (XSS). --%>
+<%!
+  String h(Object o) {
+    return o == null ? "" : o.toString().replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
+  }
+%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - E-HostelCare</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .summary,.filters { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:18px; align-items:flex-end; }
+    .summary .card { flex:1 1 160px; padding:16px; background:#fff; border:1px solid #dce3e9; border-radius:8px; }
+    .card .number { display:block; font-size:28px; font-weight:bold; }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <header class="header" style="text-align:center">
+      <img src="img/logo.jpg.jpeg" alt="E-HostelCare" class="sidebar-logo" width="80">
+      <h1>E-HostelCare</h1>
+    </header>
+    <nav class="menu">
+      <a href="AdminTktServlet">All Tickets</a>
+      <a href="AdminDbServlet">Dashboard</a>
+      <a href="LogoutServlet">Logout</a>
+    </nav>
+  </aside>
+  <div class="page-main">
+    <main class="content">
+      <h2>Welcome, <%= h(session.getAttribute("adminName")) %></h2>
